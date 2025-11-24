@@ -22,6 +22,7 @@ sp-genesis-builder.workspace = true
 sp-runtime = { features = ["serde"], workspace = true }
 pallet-minimal-template.workspace = true
 pallet-tightly-coupling = { path = "../pallets/tightly-coupling", default-features = false }
+pallet-loosely-coupling = { path = "../pallets/loosely-coupling", default-features = false }
 
 [build-dependencies]
 substrate-wasm-builder = { optional = true, workspace = true, default-features = true }
@@ -42,4 +43,5 @@ std = [
 	"sp-runtime/std",
 	"substrate-wasm-builder",
 	"pallet-tightly-coupling/std",
+	"pallet-loosely-coupling/std",
 ]

@@ -4295,6 +4295,7 @@ name = "minimal-template-runtime"
 version = "0.1.0"
 dependencies = [
  "pallet-balances",
+ "pallet-loosely-coupling",
  "pallet-minimal-template",
  "pallet-sudo",
  "pallet-tightly-coupling",
@@ -4938,6 +4939,16 @@ dependencies = [
  "parity-scale-codec",
  "scale-info",
  "sp-runtime",
+]
+
+[[package]]
+name = "pallet-loosely-coupling"
+version = "0.1.0"
+dependencies = [
+ "pallet-minimal-template",
+ "parity-scale-codec",
+ "polkadot-sdk-frame",
+ "scale-info",
 ]
 
 [[package]]

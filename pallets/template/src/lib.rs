@@ -92,3 +92,25 @@ impl<T: Config> Pallet<T> {
 		Ok(())
 	}
 }
+
+pub trait ConfigHelper {
+	fn get_something() -> Option<u32>;
+	fn set_something(new_value: u32) -> DispatchResult;
+}
+
+impl <T: Config> ConfigHelper for Pallet<T> {
+	
+	// Đọc storage – trả Option<u32>
+	fn get_something() -> Option<u32> {
+		Something::<T>::get().map(|s| s.block_number.into().as_u32())
+	}
+
+	// Ghi storage – cập nhật block_number
+	fn set_something(new_value: u32) -> DispatchResult {
+		Something::<T>::put(CompositeStruct { 
+			block_number: new_value.into() 
+		});
+		Ok(())
+	}
+	
+}

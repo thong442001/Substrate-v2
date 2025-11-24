@@ -127,6 +127,9 @@ mod runtime {
 	#[runtime::pallet_index(6)]
 	pub type TightlyCoupling = pallet_tightly_coupling::Pallet<Runtime>;
 
+	#[runtime::pallet_index(7)]
+	pub type LooselyCoupling = pallet_loosely_coupling::Pallet<Runtime>;
+
 }
 
 parameter_types! {
@@ -174,6 +177,12 @@ impl pallet_minimal_template::Config for Runtime {
 // Implements the types required for the tightly-coupling pallet.
 impl pallet_tightly_coupling::Config for Runtime {
 	type RuntimeEvent = RuntimeEvent;
+}
+
+// Implements the types required for the loosely-coupling pallet.
+impl pallet_loosely_coupling::Config for Runtime {
+	type RuntimeEvent = RuntimeEvent;
+	type TemplateConfigHelper = pallet_minimal_template::Pallet<Runtime>;
 }
 
 type Block = frame::runtime::types_common::BlockOf<Runtime, SignedExtra>;
